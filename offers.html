@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Our Offers | Amaravathi Conventions</title>
+    <meta content="Exclusive packages for weddings, receptions, and corporate events at Amaravathi Conventions." name="description"/>
+    
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts: Playfair Display for Serifs and Montserrat for Sans-Serif -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxuryBlack: '#0D0D0D',
+                        luxuryGold: '#D4AF37',
+                        goldLight: '#F1D587',
+                        goldDark: '#997B24',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 1.8s cubic-bezier(0.21, 0.6, 0.35, 1) forwards;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(to right, #D4AF37, #F1D587, #D4AF37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Mobile menu animation */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        #mobile-menu.open {
+            max-height: 500px;
+        }
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0) translateX(0) scale(1); }
+        .reveal-left { opacity: 0; transform: translateX(-60px); transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(60px); transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+        .reveal-scale { opacity: 0; transform: scale(0.9); transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal-scale.active { opacity: 1; transform: scale(1); }
+        .reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; } .reveal-delay-4 { transition-delay: 0.4s; }
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0D0D0D; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #D4AF37, #997B24); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(to bottom, #F1D587, #D4AF37); }
+        html { scrollbar-width: thin; scrollbar-color: #D4AF37 #0D0D0D; }
+        body {
+            background: linear-gradient(rgba(13, 13, 13, 0.85), rgba(13, 13, 13, 0.85)), url('common-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
+        }
+        p, a, span, button, li {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        /* Card Hover */
+        .offer-card { transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .offer-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.6); border-color: rgba(212,175,55,0.5); }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-luxuryBlack/80 backdrop-blur-md border-b border-luxuryGold/10 transition-all duration-300" id="main-header">
+        <nav class="container mx-auto px-6 py-2 md:py-3 flex justify-between items-center">
+            <a class="flex items-center" href="index.html">
+                <img alt="Amaravathi Conventions Logo" class="h-6 md:h-8 w-auto mix-blend-screen" src="logo.png"/>
+            </a>
+            <div class="hidden md:flex space-x-10 text-[10px] font-medium uppercase tracking-[0.2em]">
+                <a class="hover:text-luxuryGold transition-colors" href="index.html">Home</a>
+                <a class="hover:text-luxuryGold transition-colors" href="about.html">About Us</a>
+                <a class="hover:text-luxuryGold transition-colors" href="gallery.html">Gallery</a>
+                <a class="text-luxuryGold transition-colors" href="offers.html">Our Offers</a>
+                <a class="hover:text-luxuryGold transition-colors" href="blog.html">Blog</a>
+                <a class="hover:text-luxuryGold transition-colors" href="contact.html">Contact Us</a>
+            </div>
+            <div class="hidden md:block">
+                <a class="px-5 py-2 border border-luxuryGold text-luxuryGold hover:bg-luxuryGold hover:text-luxuryBlack transition-all duration-300 text-[10px] font-bold uppercase tracking-widest" href="contact.html">Book Now</a>
+            </div>
+            <button class="md:hidden text-luxuryGold" id="mobile-menu-btn">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+            </button>
+        </nav>
+        <div class="bg-luxuryBlack border-t border-luxuryGold/20" id="mobile-menu">
+            <div class="flex flex-col text-center py-6 space-y-4 text-xs font-medium uppercase tracking-[0.2em]">
+                <a href="index.html" class="hover:text-luxuryGold transition-colors p-2">Home</a>
+                <a href="about.html" class="hover:text-luxuryGold transition-colors p-2">About Us</a>
+                <a href="gallery.html" class="hover:text-luxuryGold transition-colors p-2">Gallery</a>
+                <a href="offers.html" class="text-luxuryGold transition-colors p-2">Our Offers</a>
+                <a href="blog.html" class="hover:text-luxuryGold transition-colors p-2">Blog</a>
+                <a href="contact.html" class="hover:text-luxuryGold transition-colors p-2">Contact Us</a>
+                <a href="contact.html" class="mx-6 mt-4 py-3 border border-luxuryGold text-luxuryGold hover:bg-luxuryGold hover:text-luxuryBlack transition-colors">Book Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 sm:pt-32 pb-16 sm:pb-24">
+        
+        <div class="container mx-auto px-4 sm:px-6 mb-10 sm:mb-16 text-center">
+            <span class="block text-luxuryGold font-medium tracking-[0.4em] uppercase text-xs mb-4 sm:mb-6 animate-fade-in-up">Curated Experiences</span>
+            <h1 class="text-3xl sm:text-4xl md:text-6xl mb-4 animate-fade-in-up" style="animation-delay: 0.1s;">Exclusive <span class="italic gold-gradient-text">Packages</span></h1>
+            <div class="w-24 h-px bg-luxuryGold mx-auto mb-6 sm:mb-8 animate-fade-in-up" style="animation-delay: 0.2s;"></div>
+            <p class="text-gray-400 max-w-2xl mx-auto uppercase tracking-widest text-[10px] sm:text-xs font-light animate-fade-in-up" style="animation-delay: 0.3s;">
+                Discover our meticulously curated event packages designed to provide a seamless, luxurious experience for your momentous occasions.
+            </p>
+        </div>
+
+        <div class="container mx-auto px-4 sm:px-6 max-w-7xl">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10">
+                
+                <!-- Package 1: Grand Wedding -->
+                <div class="offer-card bg-[#111] border border-white/5 relative flex flex-col h-full reveal overflow-hidden group">
+                    <div class="h-48 sm:h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80" alt="Wedding Package" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#111] to-transparent"></div>
+                        <div class="absolute top-3 right-3 sm:top-4 sm:right-4 bg-luxuryGold text-luxuryBlack text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] px-2 sm:px-3 py-1">Best Value</div>
+                    </div>
+                    <div class="p-5 sm:p-6 md:p-8 flex flex-col flex-grow">
+                        <h3 class="text-xl sm:text-2xl text-white mb-2">The Royal Wedding Package</h3>
+                        <div class="w-12 h-[1px] bg-luxuryGold/50 mb-6"></div>
+                        <p class="text-sm text-gray-400 font-light mb-6 flex-grow leading-relaxed">
+                            A fully comprehensive package offering exclusive use of the Imperial Hall, bespoke floral decorations, premium lighting, and a complimentary bridal suite.
+                        </p>
+                        <ul class="space-y-3 text-xs uppercase tracking-widest text-gray-400 mb-8 border-t border-white/10 pt-6">
+                            <li class="flex items-center"><span class="text-luxuryGold mr-3">•</span> 500-2000 Guests</li>
+                            <li class="flex items-center"><span class="text-luxuryGold mr-3">•</span> Premium Decor Setup</li>
+                            <li class="flex items-center"><span class="text-luxuryGold mr-3">•</span> Valet Parking</li>
+                        </ul>
+                        <a href="contact.html?package=wedding" class="mt-auto border border-luxuryGold text-luxuryGold text-center py-4 font-bold uppercase text-[10px] tracking-[0.2em] hover:bg-luxuryGold hover:text-luxuryBlack transition-colors block">
+                            Inquire Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Package 2: Elegant Reception -->
+                <div class="offer-card bg-[#111] border border-white/5 relative flex flex-col h-full reveal overflow-hidden group" style="transition-delay: 100ms;">
+                    <div class="h-48 sm:h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80" alt="Reception Package" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#111] to-transparent"></div>
+                    </div>
+                    <div class="p-5 sm:p-6 md:p-8 flex flex-col flex-grow">
+                        <h3 class="text-xl sm:text-2xl text-white mb-2">Elegant Reception Package</h3>
+                        <div class="w-12 h-[1px] bg-luxuryGold/50 mb-6"></div>
+                        <p class="text-sm text-gray-400 font-light mb-6 flex-grow leading-relaxed">
+                            Perfect for evening receptions, featuring ambient mood lighting, a dedicated dance floor setup, and gourmet catering assistance.
+                        </p>
+                        <ul class="space-y-3 text-xs uppercase tracking-widest text-gray-400 mb-8 border-t border-white/10 pt-6">
+                            <li class="flex items-center"><span class="text-luxuryGold mr-3">•</span> Use of Courtyard & Hall</li>
+                            <li class="flex items-center"><span class="text-luxuryGold mr-3">•</span> Stage & Lighting</li>
+                            <li class="flex items-center"><span class="text-luxuryGold mr-3">•</span> Concierge Service</li>
+                        </ul>
+                        <a href="contact.html?package=reception" class="mt-auto border border-luxuryGold text-luxuryGold text-center py-4 font-bold uppercase text-[10px] tracking-[0.2em] hover:bg-luxuryGold hover:text-luxuryBlack transition-colors block">
+                            Inquire Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Package 3: Seasonal Discounts -->
+                <div class="offer-card bg-[#111] border border-white/5 relative flex flex-col h-full reveal overflow-hidden group" style="transition-delay: 200ms;">
+                    <div class="h-48 sm:h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?auto=format&fit=crop&q=80" alt="Festival Package" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#111] to-transparent"></div>
+                        <div class="absolute top-3 right-3 sm:top-4 sm:right-4 bg-white text-luxuryBlack text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] px-2 sm:px-3 py-1">Limited Time</div>
+                    </div>
+                    <div class="p-5 sm:p-6 md:p-8 flex flex-col flex-grow">
+                        <h3 class="text-xl sm:text-2xl text-white mb-2">Summer Festival Offer</h3>
+                        <div class="w-12 h-[1px] bg-luxuryGold/50 mb-6"></div>
+                        <p class="text-sm text-gray-400 font-light mb-6 flex-grow leading-relaxed">
+                            A special seasonal package available for a limited time. Enjoy complementary luxury vehicle services and a 15% discount on venue booking fees.
+                        </p>
+                        <ul class="space-y-3 text-xs uppercase tracking-widest text-gray-400 mb-8 border-t border-white/10 pt-6">
+                            <li class="flex items-center"><span class="text-luxuryGold mr-3">•</span> Venue Discount</li>
+                            <li class="flex items-center"><span class="text-luxuryGold mr-3">•</span> Luxury Transport</li>
+                            <li class="flex items-center"><span class="text-luxuryGold mr-3">•</span> Pre-Event Shoot Access</li>
+                        </ul>
+                        <a href="contact.html?package=festival" class="mt-auto border border-luxuryGold text-luxuryGold text-center py-4 font-bold uppercase text-[10px] tracking-[0.2em] hover:bg-luxuryGold hover:text-luxuryBlack transition-colors block">
+                            Claim Offer
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-luxuryBlack py-10 sm:py-16 border-t border-white/10">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 sm:mb-12">
+                <img alt="Amaravathi Conventions Logo" class="h-6 sm:h-8 mb-6 md:mb-0 grayscale opacity-80" src="logo.png"/>
+                <div class="flex space-x-6 sm:space-x-8 text-xs font-medium uppercase tracking-widest text-gray-400 reveal">
+                    <a class="hover:text-luxuryGold" href="#">Instagram</a>
+                    <a class="hover:text-luxuryGold" href="#">Facebook</a>
+                    <a class="hover:text-luxuryGold" href="#">Pinterest</a>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 sm:gap-12 border-t border-white/5 pt-8 sm:pt-12 text-center md:text-left reveal">
+                <div>
+                    <h4 class="text-luxuryGold text-[10px] uppercase tracking-[0.3em] mb-3 sm:mb-4">Location</h4>
+                    <p class="text-gray-500 font-light text-sm">Luxury District Avenue, Plot 42<br/>Amaravathi Capital Region</p>
+                </div>
+                <div>
+                    <h4 class="text-luxuryGold text-[10px] uppercase tracking-[0.3em] mb-3 sm:mb-4">Contact</h4>
+                    <p class="text-gray-500 font-light text-sm break-all sm:break-normal">concierge@amaravathiconventions.com<br/>+91 999 000 0000</p>
+                </div>
+                <div class="sm:col-span-2 md:col-span-1">
+                    <h4 class="text-luxuryGold text-[10px] uppercase tracking-[0.3em] mb-3 sm:mb-4">Newsletter</h4>
+                    <div class="flex border-b border-white/20 pb-2 max-w-xs mx-auto md:mx-0 md:max-w-none">
+                        <input class="bg-transparent border-none text-xs w-full focus:ring-0 text-white min-w-0" placeholder="Your Email" type="email"/>
+                        <button class="text-luxuryGold flex-shrink-0 pl-2">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-10 sm:mt-16 text-center reveal">
+                <p class="text-[10px] text-gray-600 uppercase tracking-[0.3em] sm:tracking-[0.4em]">© 2026 Amaravathi Conventions. Defined by Grandeur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-1', 'bg-luxuryBlack');
+                header.classList.remove('bg-luxuryBlack/80');
+            } else {
+                header.classList.remove('py-1', 'bg-luxuryBlack');
+                header.classList.add('bg-luxuryBlack/80');
+            }
+        });
+
+        // Mobile Menu Toggle with animation
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('open');
+            const svg = this.querySelector('svg');
+            if (mobileMenu.classList.contains('open')) {
+                svg.innerHTML = '<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>';
+            } else {
+                svg.innerHTML = '<path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>';
+            }
+        });
+
+        // Reveal via IntersectionObserver
+        const observerOptions = { root: null, rootMargin: '0px 0px -80px 0px', threshold: 0.12 };
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, observerOptions);
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>

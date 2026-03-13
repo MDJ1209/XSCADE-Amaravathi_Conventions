@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Amaravathi Conventions | Luxury Wedding Venue &amp; Grand Events</title>
+    <meta
+        content="Amaravathi Conventions offers a modern palace aesthetic for high-end weddings, corporate events, and grand celebrations. Experience architectural grandeur and bespoke luxury."
+        name="description" />
+    <!-- BEGIN: External Resources -->
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts: Playfair Display for Serifs and Montserrat for Sans-Serif -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Intersection Observer Polyfill for Scroll Animations if needed, but modern browsers support it -->
+    <!-- END: External Resources -->
+    <!-- BEGIN: Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxuryBlack: '#0D0D0D',
+                        luxuryGold: '#D4AF37',
+                        goldLight: '#F1D587',
+                        goldDark: '#997B24',
+
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- END: Tailwind Configuration -->
+    <!-- BEGIN: Custom Styles -->
+    <style data-purpose="custom-animations">
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.08);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1.5s ease-out forwards;
+        }
+
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 1.8s cubic-bezier(0.21, 0.6, 0.35, 1) forwards;
+        }
+
+        .animate-ken-burns {
+            animation: kenBurns 25s ease-in-out infinite alternate;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(to right, #D4AF37, #F1D587, #D4AF37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Mobile menu animation */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        #mobile-menu.open {
+            max-height: 500px;
+        }
+
+        .luxury-overlay {
+            background: linear-gradient(to bottom, rgba(13, 13, 13, 0.6) 0%, rgba(13, 13, 13, 0.9) 100%);
+        }
+
+        /* Scroll Animation Utility — Enhanced */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) translateX(0) scale(1);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        /* Stagger delays */
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* Custom Luxury Scrollbar */
+        html {
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #D4AF37, #997B24);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #F1D587, #D4AF37);
+        }
+        /* Firefox scrollbar */
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: #D4AF37 #0D0D0D;
+        }
+
+        /* ========== RESPONSIVE MEDIA QUERIES ========== */
+        @media (max-width: 768px) {
+            /* Hero Section */
+            section[data-purpose="hero-section"] h1 {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+            section[data-purpose="hero-section"] p {
+                font-size: 0.85rem;
+            }
+
+            /* Section padding */
+            section[data-purpose="architectural-focus"],
+            section[data-purpose="venue-showcase"],
+            section[data-purpose="services-grid"],
+            section[data-purpose="contact-section"] {
+                padding-top: 3.5rem;
+                padding-bottom: 3.5rem;
+            }
+
+            /* Architectural stats */
+            .stat-value {
+                font-size: 1.25rem;
+            }
+
+            /* Feature Spaces negative margin removal */
+            [data-purpose="venue-showcase"] .lg\:-ml-20 {
+                margin-left: 0;
+            }
+            [data-purpose="venue-showcase"] .lg\:-mr-20 {
+                margin-right: 0;
+            }
+
+            /* Inquiry form padding */
+            [data-purpose="contact-section"] .max-w-4xl {
+                padding: 1.5rem;
+            }
+
+            /* Footer newsletter */
+            footer .flex.border-b {
+                flex-wrap: nowrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section[data-purpose="hero-section"] h1 {
+                font-size: 1.6rem;
+            }
+            section[data-purpose="hero-section"] span.block {
+                font-size: 0.6rem;
+                letter-spacing: 0.15em;
+            }
+            section[data-purpose="hero-section"] p {
+                font-size: 0.8rem;
+                margin-bottom: 2rem;
+            }
+            [data-purpose="contact-section"] .max-w-4xl {
+                padding: 1rem;
+            }
+        }
+    </style>
+    <style data-purpose="typography-adjustments">
+        body {
+            background: linear-gradient(rgba(13, 13, 13, 0.85), rgba(13, 13, 13, 0.85)), url('common-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
+        }
+
+        p,
+        a,
+        span,
+        button {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.05em;
+        }
+    </style>
+    <!-- END: Custom Styles -->
+</head>
+
+<body class="overflow-x-hidden">
+    <!-- BEGIN: Header & Navigation -->
+    <header
+        class="fixed top-0 w-full z-50 bg-luxuryBlack/80 backdrop-blur-md border-b border-luxuryGold/10 transition-all duration-300"
+        data-purpose="main-header">
+        <nav class="container mx-auto px-6 py-2 md:py-3 flex justify-between items-center">
+            <!-- Logo Section -->
+            <a class="flex items-center" data-purpose="brand-logo" href="index.html">
+                <img alt="Amaravathi Conventions Logo" class="h-6 md:h-8 w-auto mix-blend-screen" src="logo.png" />
+            </a>
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex space-x-10 text-[10px] font-medium uppercase tracking-[0.2em]"
+                data-purpose="desktop-nav">
+                <a class="text-luxuryGold transition-colors" href="index.html">Home</a>
+                <a class="hover:text-luxuryGold transition-colors" href="about.html">About Us</a>
+                <a class="hover:text-luxuryGold transition-colors" href="gallery.html">Gallery</a>
+                <a class="hover:text-luxuryGold transition-colors" href="offers.html">Our Offers</a>
+                <a class="hover:text-luxuryGold transition-colors" href="blog.html">Blog</a>
+                <a class="hover:text-luxuryGold transition-colors" href="contact.html">Contact Us</a>
+            </div>
+            <!-- Call to Action -->
+            <div class="hidden md:block">
+                <a class="px-5 py-2 border border-luxuryGold text-luxuryGold hover:bg-luxuryGold hover:text-luxuryBlack transition-all duration-300 text-[10px] font-bold uppercase tracking-widest"
+                    href="contact.html">Book Now</a>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-luxuryGold" id="mobile-menu-btn">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                    </path>
+                </svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div class="bg-luxuryBlack border-t border-luxuryGold/20" id="mobile-menu">
+            <div class="flex flex-col text-center py-6 space-y-4 text-xs font-medium uppercase tracking-[0.2em]">
+                <a href="index.html" class="text-luxuryGold transition-colors p-2">Home</a>
+                <a href="about.html" class="hover:text-luxuryGold transition-colors p-2">About Us</a>
+                <a href="gallery.html" class="hover:text-luxuryGold transition-colors p-2">Gallery</a>
+                <a href="offers.html" class="hover:text-luxuryGold transition-colors p-2">Our Offers</a>
+                <a href="blog.html" class="hover:text-luxuryGold transition-colors p-2">Blog</a>
+                <a href="contact.html" class="hover:text-luxuryGold transition-colors p-2">Contact Us</a>
+                <a href="contact.html"
+                    class="mx-6 mt-4 py-3 border border-luxuryGold text-luxuryGold hover:bg-luxuryGold hover:text-luxuryBlack transition-colors">Book
+                    Now</a>
+            </div>
+        </div>
+    </header>
+    <!-- END: Header & Navigation -->
+    <!-- BEGIN: Hero Section -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden"
+        data-purpose="hero-section" id="hero">
+        <!-- Background Image: Grand Hall with Ken Burns Zoom Effect -->
+        <div class="absolute inset-0 z-0">
+            <img alt="Grand Wedding Hall Interior" class="w-full h-full object-cover animate-ken-burns"
+                src="home-hall.jpg" />
+            <div class="absolute inset-0 luxury-overlay"></div>
+        </div>
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-5xl">
+            <span
+                class="block text-luxuryGold font-medium tracking-[0.4em] uppercase text-xs mb-6 animate-fade-in-up">Where
+                Grandeur Meets Elegance</span>
+            <h1 class="text-4xl md:text-6xl lg:text-8xl text-white mb-6 md:mb-8 animate-fade-in-up leading-tight"
+                style="animation-delay: 0.2s;">A Modern Palace for <br /><span
+                    class="italic gold-gradient-text font-serif">Legendary Unions</span></h1>
+            <p class="text-gray-300 text-sm md:text-lg max-w-2xl mx-auto mb-12 font-light leading-relaxed animate-fade-in-up"
+                style="animation-delay: 0.4s;">
+                Discover the pinnacle of architectural magnificence at Amaravathi Conventions. An ultra-luxury
+                destination designed for the most discerning celebrations.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 animate-fade-in-up px-4 sm:px-0"
+                style="animation-delay: 0.6s;">
+                <a class="bg-luxuryGold text-luxuryBlack px-10 py-4 font-bold uppercase text-xs tracking-widest hover:bg-goldLight transition-colors text-center w-full sm:w-auto"
+                    href="offers.html">
+                    Explore Spaces
+                </a>
+                <a class="border border-white/30 text-white px-10 py-4 font-bold uppercase text-xs tracking-widest hover:border-luxuryGold hover:text-luxuryGold transition-all text-center w-full sm:w-auto"
+                    href="gallery.html">
+                    View Gallery
+                </a>
+            </div>
+        </div>
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center">
+            <span class="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-2">Scroll</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-luxuryGold to-transparent"></div>
+        </div>
+    </section>
+    <!-- END: Hero Section -->
+    <main>
+        <!-- BEGIN: Architectural Grandeur Section -->
+        <section class="py-12 sm:py-16 md:py-24 bg-luxuryBlack/60 backdrop-blur-sm border-b border-white/5"
+            data-purpose="architectural-focus" id="about">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center">
+                    <div class="space-y-6 md:space-y-8">
+                        <h2 class="text-3xl sm:text-4xl md:text-6xl text-white leading-tight reveal">The Vision of <br /><span
+                                class="text-luxuryGold">Architectural Splendor</span></h2>
+                        <p class="text-gray-400 font-light leading-loose text-base md:text-lg reveal">
+                            Amaravathi Conventions is more than a venue; it is a masterpiece of modern design inspired
+                            by timeless palatial aesthetics. From the towering structural arches to the meticulously
+                            curated acoustic environment, every inch of our space is engineered to evoke a sense of awe.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 md:gap-8 pt-6 md:pt-8 border-t border-luxuryGold/20 reveal">
+                            <div>
+                                <span class="block text-xl sm:text-2xl font-serif text-luxuryGold mb-1">40,000 sq.ft</span>
+                                <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-500">Pillar-less Grand
+                                    Ballroom</span>
+                            </div>
+                            <div>
+                                <span class="block text-xl sm:text-2xl font-serif text-luxuryGold mb-1">30 ft.</span>
+                                <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-500">Ceiling Height</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden reveal">
+                        <!-- Colorful, high-res royal interior shot -->
+                        <img alt="Royal Grand Hall Setup"
+                            class="w-full transition-all duration-1000 object-cover h-[300px] md:h-[450px] lg:h-[600px] shadow-2xl"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO9QcEH8aGCzH-20GfjlYcXW4xV0XSnUQdG81J7ZWb1Rc8-x0DLatsK28X5vcu5oR-Q-udCxAZYyIMqANCvscPM4LUMoJUGtPumu-4oSkxzzrcpTqMN26Qi22w87VtoKeEZNnXuO1UzsQ0neBO4PjKLyvqmbFpR9z3ihXtb0-UMKvEcw3W4QWGyx02X_JetQPDFrxVdFfx00-voiT2qbsgVwkGntgpwOxX4e9eVQGqQJgfc5F0Mv-y5CWBtNqdQlAX3DQj0E-S-zDb" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-luxuryBlack/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: Architectural Grandeur Section -->
+        <!-- BEGIN: Feature Spaces (The Gallery of Luxury) -->
+        <section class="py-12 sm:py-16 md:py-24 bg-luxuryBlack/60 backdrop-blur-sm overflow-hidden" data-purpose="venue-showcase"
+            id="spaces">
+            <div class="container mx-auto px-4 sm:px-6 mb-8 sm:mb-12 md:mb-16 text-center">
+                <h2 class="text-2xl sm:text-3xl md:text-5xl text-white mb-4 reveal">The Collection</h2>
+                <div class="w-24 h-px bg-luxuryGold mx-auto reveal"></div>
+            </div>
+            <div class="flex flex-col space-y-12 md:space-y-24">
+                <!-- Space 1: The Imperial Hall -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center reveal">
+                    <div class="lg:col-span-7 order-2 lg:order-1">
+                        <!-- Bright colourful opulent wedding hall -->
+                        <img alt="Opulent Wedding Reception Hall" class="w-full h-[250px] sm:h-[300px] md:h-[500px] lg:h-[700px] object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCOwnMGu19O-RxaJr1Z7uHY-Tpu1ucJGe0lZU8IeYvAHkY6HdXe6_HgQ4N2jwdunSPhFS0gyaCeRstO0vEueeajSZNeMF3t9I9ikJTpDzzpUNjUo719kCoGMdxWkqReItjmQ_Fij3mcsnyqTdncXZfwukmI16KnbBBv-tJn2thv9j0v-JWU2_R52OqV9OVAHGA9vLUw3ZYYmFKzJ__BUUqjuzmT5irWHiRcKDz9WaRRvz6HZ6sNJK1D6agzakt91T2NtAhQZore__l" />
+                    </div>
+                    <div
+                        class="lg:col-span-5 bg-black/60 backdrop-blur-sm p-6 sm:p-8 md:p-12 lg:-ml-20 z-10 order-1 lg:order-2 shadow-2xl">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em] mb-3 sm:mb-4 block reveal">Signature
+                            Venue</span>
+                        <h3 class="text-2xl sm:text-3xl md:text-4xl text-white mb-4 sm:mb-6 reveal">The Imperial Ballroom</h3>
+                        <p class="text-gray-400 mb-6 sm:mb-8 font-light text-sm sm:text-base reveal">
+                            Featuring bespoke Swarovski chandeliers and a revolutionary 360-degree mapping projection
+                            system. Perfect for hosting up to 2,000 guests in unmatched luxury.
+                        </p>
+                        <ul class="text-xs text-white/60 space-y-2 sm:space-y-3 uppercase tracking-widest mb-6 sm:mb-8 reveal">
+                            <li>• State-of-the-art Bose Sound Systems</li>
+                            <li>• Climate Controlled Interiors</li>
+                            <li>• Private Bridal Suite Access</li>
+                        </ul>
+                        <a class="text-luxuryGold font-bold text-xs uppercase tracking-widest border-b border-luxuryGold/30 pb-2 hover:border-luxuryGold transition-all reveal"
+                            href="#">Explore Detailed Map</a>
+                    </div>
+                </div>
+                <!-- Space 2: The Zen Courtyard -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center reveal">
+                    <div class="lg:col-span-5 bg-black/60 backdrop-blur-sm p-6 sm:p-8 md:p-12 lg:-mr-20 z-10 relative shadow-2xl">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em] mb-3 sm:mb-4 block reveal">Outdoor
+                            Splendor</span>
+                        <h3 class="text-2xl sm:text-3xl md:text-4xl text-white mb-4 sm:mb-6 reveal">The Elysian Courtyard</h3>
+                        <p class="text-gray-400 mb-6 sm:mb-8 font-light text-sm sm:text-base reveal">
+                            An architectural marvel featuring reflecting pools and tropical landscape lighting, designed
+                            for sunset ceremonies and cocktail evenings under the stars.
+                        </p>
+                        <a class="text-luxuryGold font-bold text-xs uppercase tracking-widest border-b border-luxuryGold/30 pb-2 hover:border-luxuryGold transition-all reveal"
+                            href="#">View Setup Options</a>
+                    </div>
+                    <div class="lg:col-span-7">
+                        <!-- High-res colorful garden wedding setup -->
+                        <img alt="Luxury Outdoor Garden Wedding Setup" class="w-full h-[250px] sm:h-[300px] md:h-[500px] lg:h-[700px] object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9gpuKB-RQzuCNJK72xKYTsdVDFauIAQhQbKI9jQIqet_B-meHuSGpcNC53D8SRmybVHTBjtWzpY7KbDTz-xfx4btQ9xYwKtkHVm7igKJqohDLEkuOlxaWYZcXuOvPbOaLNvoO-jSPgVY6K3Pmgp3mCSOYvQdGhGABCLMqpdn4uqZeow53odHC-QpKJPah8Nx-gB_befHuwIzTjIre6tPYlShRLYg-dr2kiyTOx2Vsncsc2F2JQxvUfy40cQ-7DaUyhVgoczEEQjdA" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: Feature Spaces -->
+        <!-- BEGIN: Curated Services (Bento Style) -->
+        <section class="py-12 sm:py-16 md:py-24 bg-luxuryBlack/60 backdrop-blur-sm" data-purpose="services-grid">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <div
+                        class="md:col-span-2 bg-black/50 p-6 sm:p-8 md:p-12 flex flex-col justify-between h-[250px] sm:h-[300px] md:h-[450px] border border-white/5 relative overflow-hidden reveal">
+                        <img alt="Gourmet Dining Setup"
+                            class="absolute inset-0 w-full h-full object-cover opacity-40 hover:scale-105 transition-transform duration-700"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbJU-spzj7m-fo8v0Uhyc6sQMxn2SJ_YxTHQwBi15JSTsyx1WHF9Fpc0YcSqYj2RcFlt3vP9KZzfE_Twtpt_eNhEYpfl4T0Q28ZldiZWG7TOLm-3DpiXm-ldDzUi7YmXK5ZECXaRdKcbSj1kQp4ItjRUu8P7G79WzzuAufh9IMBtUksEbKqDUrgPpVAM5jGmywmOEDGJzfNgIFH0r9oEkabMjYbf9q7ggHxzoLcrqu8oNcJ1fFlffJnFTPsWssWvQDbR7idyvhrS3t" />
+                        <div class="relative z-10">
+                            <h3 class="text-2xl sm:text-3xl text-white mb-3 sm:mb-4 reveal">Culinary Mastery</h3>
+                            <p class="text-gray-300 max-w-md text-sm sm:text-base reveal">Global cuisines curated by master chefs, served in
+                                gold-standard fine dining styles.</p>
+                        </div>
+                        <div
+                            class="relative z-10 text-luxuryGold uppercase tracking-widest text-[10px] font-bold reveal">
+                            World-class Catering</div>
+                    </div>
+                    <div class="bg-luxuryGold p-6 sm:p-8 md:p-12 flex flex-col justify-between h-[250px] sm:h-[300px] md:h-[450px] reveal shadow-xl">
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl text-luxuryBlack mb-3 sm:mb-4 reveal">Event Concierge</h3>
+                            <p class="text-luxuryBlack/70 text-sm sm:text-base reveal">A dedicated team of luxury event managers to handle
+                                every logistical nuance with precision and grace.</p>
+                        </div>
+                        <div class="text-luxuryBlack uppercase tracking-widest text-[10px] font-bold reveal">Bespoke
+                            Management</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: Curated Services -->
+        <!-- BEGIN: Inquiry Section -->
+        <section class="py-12 sm:py-16 md:py-24 bg-black/50 backdrop-blur-sm" data-purpose="contact-section" id="contact">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="max-w-4xl mx-auto border border-luxuryGold/20 p-5 sm:p-8 md:p-16 reveal">
+                    <div class="text-center mb-8 sm:mb-12 md:mb-16">
+                        <h2 class="text-3xl sm:text-4xl md:text-5xl text-white mb-3 sm:mb-4 reveal">Begin Your Journey</h2>
+                        <p class="text-gray-500 uppercase tracking-widest text-xs reveal">Reservations &amp; Private
+                            Consultations</p>
+                    </div>
+                    <form class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
+                        <div class="space-y-3 sm:space-y-4 reveal">
+                            <label class="block text-xs uppercase tracking-widest text-luxuryGold font-semibold">Full
+                                Name</label>
+                            <input
+                                class="w-full bg-transparent border-0 border-b border-white/20 text-white focus:border-luxuryGold focus:ring-0 transition-colors py-3"
+                                type="text" />
+                        </div>
+                        <div class="space-y-3 sm:space-y-4 reveal">
+                            <label class="block text-xs uppercase tracking-widest text-luxuryGold font-semibold">Email
+                                Address</label>
+                            <input
+                                class="w-full bg-transparent border-0 border-b border-white/20 text-white focus:border-luxuryGold focus:ring-0 transition-colors py-3"
+                                type="email" />
+                        </div>
+                        <div class="space-y-3 sm:space-y-4 reveal">
+                            <label class="block text-xs uppercase tracking-widest text-luxuryGold font-semibold">Event
+                                Type</label>
+                            <select
+                                class="w-full bg-transparent border-0 border-b border-white/20 text-gray-400 focus:border-luxuryGold focus:ring-0 transition-colors py-3">
+                                <option class="bg-luxuryBlack">Wedding Celebration</option>
+                                <option class="bg-luxuryBlack">Corporate Gala</option>
+                                <option class="bg-luxuryBlack">Private Soirée</option>
+                            </select>
+                        </div>
+                        <div class="space-y-3 sm:space-y-4 reveal">
+                            <label
+                                class="block text-xs uppercase tracking-widest text-luxuryGold font-semibold">Tentative
+                                Date</label>
+                            <input
+                                class="w-full bg-transparent border-0 border-b border-white/20 text-gray-400 focus:border-luxuryGold focus:ring-0 transition-colors py-3"
+                                type="date" />
+                        </div>
+                        <div class="md:col-span-2 space-y-4 mt-4 sm:mt-8 reveal">
+                            <button
+                                class="w-full bg-luxuryGold text-luxuryBlack py-4 sm:py-5 font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-xs sm:text-sm hover:bg-goldLight transition-colors shadow-lg"
+                                type="submit">
+                                Send Private Inquiry
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- END: Inquiry Section -->
+    </main>
+    <!-- BEGIN: Footer -->
+    <footer class="bg-black/80 backdrop-blur-md py-10 sm:py-16 border-t border-white/10" data-purpose="main-footer">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 sm:mb-12">
+                <img alt="Amaravathi Conventions Logo" class="h-6 sm:h-8 mb-6 md:mb-0 grayscale opacity-80" src="logo.png" />
+                <div class="flex space-x-6 sm:space-x-8 text-xs font-medium uppercase tracking-widest text-gray-400 reveal">
+                    <a class="hover:text-luxuryGold" href="#">Instagram</a>
+                    <a class="hover:text-luxuryGold" href="#">Facebook</a>
+                    <a class="hover:text-luxuryGold" href="#">Pinterest</a>
+                </div>
+            </div>
+            <div
+                class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 sm:gap-12 border-t border-white/5 pt-8 sm:pt-12 text-center md:text-left reveal">
+                <div>
+                    <h4 class="text-luxuryGold text-[10px] uppercase tracking-[0.3em] mb-3 sm:mb-4">Location</h4>
+                    <p class="text-gray-500 font-light text-sm">Luxury District Avenue, Plot 42<br />Amaravathi Capital
+                        Region</p>
+                </div>
+                <div>
+                    <h4 class="text-luxuryGold text-[10px] uppercase tracking-[0.3em] mb-3 sm:mb-4">Contact</h4>
+                    <p class="text-gray-500 font-light text-sm break-all sm:break-normal">concierge@amaravathiconventions.com<br />+91 999 000
+                        0000</p>
+                </div>
+                <div class="sm:col-span-2 md:col-span-1">
+                    <h4 class="text-luxuryGold text-[10px] uppercase tracking-[0.3em] mb-3 sm:mb-4">Newsletter</h4>
+                    <div class="flex border-b border-white/20 pb-2 max-w-xs mx-auto md:mx-0 md:max-w-none">
+                        <input class="bg-transparent border-none text-xs w-full focus:ring-0 text-white min-w-0"
+                            placeholder="Your Email" type="email" />
+                        <button class="text-luxuryGold flex-shrink-0 pl-2">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-10 sm:mt-16 text-center reveal">
+                <p class="text-[10px] text-gray-600 uppercase tracking-[0.3em] sm:tracking-[0.4em]">© 2024 Amaravathi Conventions. Defined
+                    by Grandeur.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- END: Footer -->
+    <!-- BEGIN: Simple Interaction Scripts -->
+    <script data-purpose="scrolling-behavior">
+        // Header logic
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-1', 'bg-luxuryBlack');
+                header.classList.remove('bg-luxuryBlack/80');
+            } else {
+                header.classList.remove('py-1', 'bg-luxuryBlack');
+                header.classList.add('bg-luxuryBlack/80');
+            }
+        });
+
+        // Reveal animation logic — enhanced with IntersectionObserver
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -80px 0px',
+            threshold: 0.12
+        };
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Mobile Menu Toggle with animation
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', function () {
+            mobileMenu.classList.toggle('open');
+            // Toggle hamburger ↔ close icon
+            const svg = this.querySelector('svg');
+            if (mobileMenu.classList.contains('open')) {
+                svg.innerHTML = '<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>';
+            } else {
+                svg.innerHTML = '<path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>';
+            }
+        });
+    </script>
+    <!-- END: Simple Interaction Scripts -->
+</body>
+
+</html>

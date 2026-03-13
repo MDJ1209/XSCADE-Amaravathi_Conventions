@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Gallery | Amaravathi Conventions</title>
+    <meta content="Explore the luxurious spaces, exquisite decorations, and unforgettable moments captured at Amaravathi Conventions." name="description"/>
+    
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts: Playfair Display for Serifs and Montserrat for Sans-Serif -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxuryBlack: '#0D0D0D',
+                        luxuryGold: '#D4AF37',
+                        goldLight: '#F1D587',
+                        goldDark: '#997B24',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 1.8s cubic-bezier(0.21, 0.6, 0.35, 1) forwards;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(to right, #D4AF37, #F1D587, #D4AF37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Mobile menu animation */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        #mobile-menu.open {
+            max-height: 500px;
+        }
+
+        /* Scroll Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) translateX(0) scale(1);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-scale.active { opacity: 1; transform: scale(1); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* Custom Luxury Scrollbar */
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0D0D0D; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #D4AF37, #997B24); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(to bottom, #F1D587, #D4AF37); }
+        html { scrollbar-width: thin; scrollbar-color: #D4AF37 #0D0D0D; }
+
+        body {
+            background: linear-gradient(rgba(13, 13, 13, 0.85), rgba(13, 13, 13, 0.85)), url('common-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
+        }
+        p, a, span, button {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .lightbox img {
+                max-width: 95%;
+                max-height: 70%;
+                margin-top: 15%;
+                padding: 8px;
+            }
+            .lightbox-close {
+                top: 12px;
+                right: 16px;
+                font-size: 32px;
+            }
+        }
+        @media (max-width: 480px) {
+            .lightbox img {
+                max-height: 60%;
+                margin-top: 20%;
+            }
+        }
+
+        /* Lightbox styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            top: 0;
+            left: 0;
+            background: rgba(13, 13, 13, 0.95);
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            margin-top: 5%;
+            padding: 16px;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+            object-fit: contain;
+            display: inline-block;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #D4AF37;
+            font-size: 40px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .lightbox-close:hover { transform: scale(1.2); }
+        
+        /* Filter Button */
+        .btn-active {
+            background-color: #D4AF37 !important;
+            color: #0D0D0D !important;
+        }
+        .hidden-item { display: none !important; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-luxuryBlack/80 backdrop-blur-md border-b border-luxuryGold/10 transition-all duration-300" id="main-header">
+        <nav class="container mx-auto px-6 py-2 md:py-3 flex justify-between items-center">
+            <a class="flex items-center" href="index.html">
+                <img alt="Amaravathi Conventions Logo" class="h-6 md:h-8 w-auto mix-blend-screen" src="logo.png"/>
+            </a>
+            <div class="hidden md:flex space-x-10 text-[10px] font-medium uppercase tracking-[0.2em]">
+                <a class="hover:text-luxuryGold transition-colors" href="index.html">Home</a>
+                <a class="hover:text-luxuryGold transition-colors" href="about.html">About Us</a>
+                <a class="text-luxuryGold transition-colors" href="gallery.html">Gallery</a>
+                <a class="hover:text-luxuryGold transition-colors" href="offers.html">Our Offers</a>
+                <a class="hover:text-luxuryGold transition-colors" href="blog.html">Blog</a>
+                <a class="hover:text-luxuryGold transition-colors" href="contact.html">Contact Us</a>
+            </div>
+            <div class="hidden md:block">
+                <a class="px-5 py-2 border border-luxuryGold text-luxuryGold hover:bg-luxuryGold hover:text-luxuryBlack transition-all duration-300 text-[10px] font-bold uppercase tracking-widest" href="contact.html">Book Now</a>
+            </div>
+            <button class="md:hidden text-luxuryGold" id="mobile-menu-btn">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+            </button>
+        </nav>
+        <div class="bg-luxuryBlack border-t border-luxuryGold/20" id="mobile-menu">
+            <div class="flex flex-col text-center py-6 space-y-4 text-xs font-medium uppercase tracking-[0.2em]">
+                <a href="index.html" class="hover:text-luxuryGold transition-colors p-2">Home</a>
+                <a href="about.html" class="hover:text-luxuryGold transition-colors p-2">About Us</a>
+                <a href="gallery.html" class="text-luxuryGold transition-colors p-2">Gallery</a>
+                <a href="offers.html" class="hover:text-luxuryGold transition-colors p-2">Our Offers</a>
+                <a href="blog.html" class="hover:text-luxuryGold transition-colors p-2">Blog</a>
+                <a href="contact.html" class="hover:text-luxuryGold transition-colors p-2">Contact Us</a>
+                <a href="contact.html" class="mx-6 mt-4 py-3 border border-luxuryGold text-luxuryGold hover:bg-luxuryGold hover:text-luxuryBlack transition-colors">Book Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 sm:pt-32 pb-16 sm:pb-24">
+        
+        <div class="container mx-auto px-4 sm:px-6 mb-10 sm:mb-16 text-center">
+            <span class="block text-luxuryGold font-medium tracking-[0.4em] uppercase text-xs mb-4 sm:mb-6 animate-fade-in-up">Visual Journey</span>
+            <h1 class="text-3xl sm:text-4xl md:text-6xl mb-4 animate-fade-in-up" style="animation-delay: 0.1s;">The <span class="italic gold-gradient-text">Gallery</span></h1>
+            <div class="w-24 h-px bg-luxuryGold mx-auto mb-6 sm:mb-8 animate-fade-in-up" style="animation-delay: 0.2s;"></div>
+            <p class="text-gray-400 max-w-2xl mx-auto uppercase tracking-widest text-[10px] sm:text-xs font-light animate-fade-in-up" style="animation-delay: 0.3s;">
+                A visual journey through the grandeur and elegance of the events hosted at Amaravathi Conventions.
+            </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="container mx-auto px-4 sm:px-6 mb-8 sm:mb-12">
+            <div class="flex flex-wrap justify-center gap-2 md:gap-4 text-[10px] sm:text-xs font-medium uppercase tracking-widest" id="filter-container">
+                <button class="filter-btn btn-active border border-luxuryGold px-3 sm:px-4 md:px-6 py-2 transition-all hover:bg-luxuryGold/20" data-filter="all">All</button>
+                <button class="filter-btn border border-luxuryGold/30 text-white px-3 sm:px-4 md:px-6 py-2 transition-all hover:bg-luxuryGold/20" data-filter="weddings">Weddings</button>
+                <button class="filter-btn border border-luxuryGold/30 text-white px-3 sm:px-4 md:px-6 py-2 transition-all hover:bg-luxuryGold/20" data-filter="receptions">Receptions</button>
+                <button class="filter-btn border border-luxuryGold/30 text-white px-3 sm:px-4 md:px-6 py-2 transition-all hover:bg-luxuryGold/20" data-filter="decorations">Decorations</button>
+                <button class="filter-btn border border-luxuryGold/30 text-white px-3 sm:px-4 md:px-6 py-2 transition-all hover:bg-luxuryGold/20" data-filter="events">Events</button>
+            </div>
+        </div>
+
+        <!-- Masonry Grid -->
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-6 space-y-4 sm:space-y-6" id="gallery-grid">
+                
+                <div class="relative group overflow-hidden cursor-pointer shadow-lg gallery-item break-inside-avoid weddings reveal">
+                    <img alt="Grand Wedding Mandap" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"/>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em]">View</span>
+                    </div>
+                </div>
+
+                <div class="relative group overflow-hidden cursor-pointer shadow-lg gallery-item break-inside-avoid weddings reveal">
+                    <img alt="Bride and Groom Ceremony" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1606216794079-73f85bbd57d5?auto=format&fit=crop&w=800&q=80"/>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em]">View</span>
+                    </div>
+                </div>
+
+                <div class="relative group overflow-hidden cursor-pointer shadow-lg gallery-item break-inside-avoid weddings reveal">
+                    <img alt="Wedding Stage Decor" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80"/>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em]">View</span>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden cursor-pointer shadow-lg gallery-item break-inside-avoid receptions reveal">
+                    <img alt="Luxury Reception Hall" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80"/>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em]">View</span>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden cursor-pointer shadow-lg gallery-item break-inside-avoid receptions reveal">
+                    <img alt="Reception Table Setup" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1478146059778-26028b07395a?auto=format&fit=crop&w=800&q=80"/>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em]">View</span>
+                    </div>
+                </div>
+
+                <div class="relative group overflow-hidden cursor-pointer shadow-lg gallery-item break-inside-avoid receptions reveal">
+                    <img alt="Banquet Hall Evening" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"/>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em]">View</span>
+                    </div>
+                </div>
+
+                <div class="relative group overflow-hidden cursor-pointer shadow-lg gallery-item break-inside-avoid decorations reveal">
+                    <img alt="Floral Chandelier Decor" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=80"/>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em]">View</span>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden cursor-pointer shadow-lg gallery-item break-inside-avoid decorations reveal">
+                    <img alt="Elegant Table Centerpiece" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=800&q=80"/>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em]">View</span>
+                    </div>
+                </div>
+
+                <div class="relative group overflow-hidden cursor-pointer shadow-lg gallery-item break-inside-avoid decorations reveal">
+                    <img alt="Luxury Floral Arrangement" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1561128290-006da42ce0d6?auto=format&fit=crop&w=800&q=80"/>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em]">View</span>
+                    </div>
+                </div>
+
+                <div class="relative group overflow-hidden cursor-pointer shadow-lg gallery-item break-inside-avoid events reveal">
+                    <img alt="Corporate Gala Event" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80"/>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em]">View</span>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden cursor-pointer shadow-lg gallery-item break-inside-avoid events reveal">
+                    <img alt="Grand Stage Lighting" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80"/>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em]">View</span>
+                    </div>
+                </div>
+
+                <div class="relative group overflow-hidden cursor-pointer shadow-lg gallery-item break-inside-avoid events weddings reveal">
+                    <img alt="Evening Outdoor Celebration" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80"/>
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-luxuryGold text-xs uppercase tracking-[0.3em]">View</span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-luxuryBlack py-10 sm:py-16 border-t border-white/10">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 sm:mb-12">
+                <img alt="Amaravathi Conventions Logo" class="h-6 sm:h-8 mb-6 md:mb-0 grayscale opacity-80" src="logo.png"/>
+                <div class="flex space-x-6 sm:space-x-8 text-xs font-medium uppercase tracking-widest text-gray-400 reveal">
+                    <a class="hover:text-luxuryGold" href="#">Instagram</a>
+                    <a class="hover:text-luxuryGold" href="#">Facebook</a>
+                    <a class="hover:text-luxuryGold" href="#">Pinterest</a>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 sm:gap-12 border-t border-white/5 pt-8 sm:pt-12 text-center md:text-left reveal">
+                <div>
+                    <h4 class="text-luxuryGold text-[10px] uppercase tracking-[0.3em] mb-3 sm:mb-4">Location</h4>
+                    <p class="text-gray-500 font-light text-sm">Luxury District Avenue, Plot 42<br/>Amaravathi Capital Region</p>
+                </div>
+                <div>
+                    <h4 class="text-luxuryGold text-[10px] uppercase tracking-[0.3em] mb-3 sm:mb-4">Contact</h4>
+                    <p class="text-gray-500 font-light text-sm break-all sm:break-normal">concierge@amaravathiconventions.com<br/>+91 999 000 0000</p>
+                </div>
+                <div class="sm:col-span-2 md:col-span-1">
+                    <h4 class="text-luxuryGold text-[10px] uppercase tracking-[0.3em] mb-3 sm:mb-4">Newsletter</h4>
+                    <div class="flex border-b border-white/20 pb-2 max-w-xs mx-auto md:mx-0 md:max-w-none">
+                        <input class="bg-transparent border-none text-xs w-full focus:ring-0 text-white min-w-0" placeholder="Your Email" type="email"/>
+                        <button class="text-luxuryGold flex-shrink-0 pl-2">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-10 sm:mt-16 text-center reveal">
+                <p class="text-[10px] text-gray-600 uppercase tracking-[0.3em] sm:tracking-[0.4em]">© 2026 Amaravathi Conventions. Defined by Grandeur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Element -->
+    <div id="imageLightbox" class="lightbox flex flex-col items-center justify-center" style="display:none;">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img id="lightboxImage" src="" alt="" style="display:none;"/>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-1', 'bg-luxuryBlack');
+                header.classList.remove('bg-luxuryBlack/80');
+            } else {
+                header.classList.remove('py-1', 'bg-luxuryBlack');
+                header.classList.add('bg-luxuryBlack/80');
+            }
+        });
+
+        // Mobile Menu Toggle with animation
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('open');
+            const svg = this.querySelector('svg');
+            if (mobileMenu.classList.contains('open')) {
+                svg.innerHTML = '<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>';
+            } else {
+                svg.innerHTML = '<path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>';
+            }
+        });
+
+        // Reveal via IntersectionObserver
+        const observerOptions = { root: null, rootMargin: '0px 0px -80px 0px', threshold: 0.12 };
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, observerOptions);
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => revealObserver.observe(el));
+        
+        // Lightbox logic
+        const galleryImages = document.querySelectorAll('.gallery-item img');
+        const lightbox = document.getElementById('imageLightbox');
+        const lightboxImg = document.getElementById('lightboxImage');
+        
+        galleryImages.forEach(img => {
+            img.parentElement.addEventListener('click', function() {
+                lightbox.style.display = "flex";
+                lightboxImg.src = img.src;
+                lightboxImg.style.display = "inline-block";
+                document.body.style.overflow = "hidden";
+            });
+        });
+        
+        function closeLightbox() {
+            lightbox.style.display = "none";
+            lightboxImg.style.display = "none";
+            lightboxImg.src = "";
+            document.body.style.overflow = "auto";
+        }
+        
+        lightbox.addEventListener('click', function(e) {
+            if(e.target === lightbox) { closeLightbox(); }
+        });
+        
+        document.addEventListener('keydown', function(event){
+            if(event.key === "Escape"){ closeLightbox(); }
+        });
+
+        // Filtering logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('btn-active'));
+                this.classList.add('btn-active');
+                const filter = this.getAttribute('data-filter');
+                galleryItems.forEach(item => {
+                    if(filter === 'all' || item.classList.contains(filter)) {
+                        item.classList.remove('hidden-item');
+                    } else {
+                        item.classList.add('hidden-item');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
